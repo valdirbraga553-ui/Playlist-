@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Player Estilo Spotify</title>
+  <style>
+    body {
+      margin: 0;
+      background: #800000;
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .player {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .cover {
+      width: 100%;
+      border-radius: 5px;
+    }
+
+    h3 {
+      margin: 15px 0 5px;
+    }
+
+    .controls {
+      margin: 10px 0;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+
+    li {
+      padding: 8px;
+      cursor: pointer;
+      border-bottom: 1px solid #333;
+    }
+
+    li:hover {
+      background-color: #282828;
+    }
+
+    .playing {
+      background-color: #1db954;
+      color: black;
+      font-weight: bold;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<style="background-color:#000033;color:#FFFFFF;">
+<body>
+
+  <div class="player">
+<img id="cover" src="https://via.placeholder.com/300x300?text=Capa" class="cover">
+    <h3 id="title">Título da música</h3>
+
+    <audio id="audio" controls autoplay></audio>
+
+    <ul id="playlist"></ul>
+  </div>
+
+  <script>
+    const tracks = [
+      {
+        title: "01-Identidade",
+        file: " https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Identidade%20%5BElembebJbic%5D.m4a",
+        cover: " https://raw.githubusercontent.com/valdirbraga553-ui/My-music/refs/heads/Anderson-Freire-Identidade/Identidade%20%5Bcapa%5D.png"
+      },
+{
+        title: "02-Primeira Essência (Jardim Particular)",
+        file: " https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Primeira%20Ess%C3%AAncia%20(Jardim%20Particular)%20%5B3lQ-_Qnlh-k%5D.m4a",
+        cover: " https://raw.githubusercontent.com/valdirbraga553-ui/My-music/refs/heads/Anderson-Freire-Identidade/Identidade%20%5Bcapa%5D.png"
+      },
+{
+        title: "03-Imperfeito",
+        file: " https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Imperfeito%20%5BF0mbLd9OBes%5D.m4a",
+        cover: " https://raw.githubusercontent.com/valdirbraga553-ui/My-music/refs/heads/Anderson-Freire-Identidade/Identidade%20%5Bcapa%5D.png"
+      },
+{
+        title: "04-Coração Valente",
+        file: " https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Anderson%20Freire%20-%20Cora%C3%A7%C3%A3o%20Valente%20(Clipe%20Oficial%20MK%20Music%20em%20HD)%20%5BHi9y53ymQO4%5D.m4a",
+        cover: " https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Identidade%20%5Bcapa%5D.png"
+      },
+{
+        title: "05-Adorador",
+        file: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Adorador%20%5BixHYpD0XdyI%5D.m4a",
+        cover: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Identidade%20%5Bcapa%5D.png"
+      },
+{
+        title: "06-Canção Do Céu",
+        file: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Can%C3%A7%C3%A3o%20do%20C%C3%A9u%20%5Bw2UhlwC0jyg%5D.m4a",
+        cover: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Identidade%20%5Bcapa%5D.png"
+      },
+{
+        title: "07-Capacita-me",
+        file: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Capacita-me%20%5BHFLCNYkUtLE%5D.m4a",
+        cover: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Identidade%20%5Bcapa%5D.png"
+      },
+{
+        title: "08-Colisão",
+        file: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Colis%C3%A3o%20%5B1xmQmkB1IDI%5D.m4a",
+        cover: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Identidade%20%5Bcapa%5D.png"
+      },
+{
+        title: "09-Coração De Jó",
+        file: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Cora%C3%A7%C3%A3o%20de%20J%C3%B3%20%5BVJk08VJFQyQ%5D.m4a",
+        cover: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Identidade%20%5Bcapa%5D.png"
+      },
+{
+        title: "10-Imensidão",
+        file: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Imensid%C3%A3o%20%5BmB8OzSGsSR0%5D.m4a",
+        cover: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Identidade%20%5Bcapa%5D.png"
+      },
+{
+        title: "11-Meu Carpinteiro",
+        file: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Meu%20Carpinteiro%20%5BttkQOiMouBE%5D.m4a",
+        cover: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Identidade%20%5Bcapa%5D.png"
+      },
+{
+        title: "12-Remédio Sobrenatural",
+        file: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Rem%C3%A9dio%20Sobrenatural%20%5BmUvLBPMKMFI%5D.m4a",
+        cover: "https://github.com/valdirbraga553-ui/My-music/raw/refs/heads/Anderson-Freire-Identidade/Identidade%20%5Bcapa%5D.png"
+      }
+
+      
+      // Adicione mais faixas se quiser
+    ];
+
+    const audio = document.getElementById("audio");
+    const playlistEl = document.getElementById("playlist");
+    const titleEl = document.getElementById("title");
+    const coverEl = document.getElementById("cover");
+
+    let current = 0;
+
+    function loadTrack(index) {
+const track = tracks[index];
+      audio.src = track.file;
+      titleEl.textContent = track.title;
+      coverEl.src = track.cover;
+      highlightCurrent(index);
+    }
+
+    function highlightCurrent(index) {
+      [...playlistEl.children].forEach((li, i) => {
+        li.className = i === index ? "playing" : "";
+      });
+    }
+
+    function buildPlaylist() {
+      tracks.forEach((track, index) => {
+        const li = document.createElement("li");
+        li.textContent = track.title;
+        li.onclick = () => {
+          current = index;
+          loadTrack(current);
+          audio.play();
+        };
+        playlistEl.appendChild(li);
+      });
+    }
+
+    audio.addEventListener("ended", () => {
+      current = (current + 1) % tracks.length;
+      loadTrack(current);
+      audio.play();
+    });
+
+    buildPlaylist();
+    loadTrack(current);
+  </script>
+
+</body>
+</html>
