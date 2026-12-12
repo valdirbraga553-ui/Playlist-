@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Webamp Player</title>
+<style>
+  body {
+    margin: 0;
+    background: #008080; /* fundo clássico do Windows 95 */
+    height: 100vh;
+    overflow: hidden;
+    font-family: Tahoma, sans-serif;
+  }
+  #app {
+    width: 100%;
+    height: 100%;
+  }
+  .aviso {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #c0c0c0;
+    border: 2px outset #fff;
+    padding: 8px 15px;
+    font-size: 13px;
+    z-index: 9999;
+  }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+<div class="aviso">Arraste seus MP3 para o player ou clique em PL > ADD</div>
+
+<script src="https://unpkg.com/webamp@1.5.0/built/webamp.bundle.min.js"></script>
+<script>
+const Webamp = window.Webamp;
+
+const webamp = new Webamp({
+  initialTracks: [
+    {
+      metaData: { artist: "Daniel Lüdtke", title: "Luz da Esperança" },
+      url: "https://raw.githubusercontent.com/valdirbraga553-ui/My-music/refs/heads/Ac%C3%BAstico-Novo-Tempo-2/@DanielLudtkeoficial%20e%20MARLA%20L%C3%9CDTKE%20-%20LUZ%20DA%20ESPERAN%C3%87A%20%EF%BD%9C%20AC%C3%9ASTICO%20NOVO%20TEMPO%202%20(LADO%20B%20-%20WORSHIP)%20%5BcyH-KuNxRSM%5D.mp3"
+    },
+    {
+      metaData: { artist: "Michely Manuely", title: "Traz De Volta" },
+      url: "https://raw.githubusercontent.com/valdirbraga553-ui/My-music/refs/heads/Ac%C3%BAstico-Novo-Tempo-2/@MichelyManuelyOficial%20-%20TRAZ%20DE%20VOLTA%20%EF%BD%9C%20AC%C3%9ASTICO%20NOVO%20TEMPO%202%20(LADO%20B)%20%5Bi2aPlgX_KSI%5D.mp3"
+    },
+    {
+      metaData: { artist: "Os Mereles", title: "Deus Das Estações" },
+      url: "https://raw.githubusercontent.com/valdirbraga553-ui/My-music/refs/heads/Ac%C3%BAstico-Novo-Tempo-2/@OsMeireles%20-%20DEUS%20DAS%20ESTA%C3%87%C3%95ES%20%EF%BD%9C%20AC%C3%9ASTICO%20NOVO%20TEMPO%202%20(LADO%20A%20-%20BRASILIDADE)%20%5B3oi7HEcH7nA%5D.mp3"
+    }
+  ],
+  initialSkin: {
+    url: "https://cdn.jsdelivr.net/gh/captbaritone/webamp@master/skins/base-2.91.wsz"
+  }
+});
+
+webamp.renderWhenReady(document.getElementById('app'));
+</script>
+
+</body>
+</html>
